@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Tutor - Dashboard</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-row">
+            <h1>Welcome, <%= username %>! </h1>
+            <p><a href="/logout">Logout</a></p>
+        </div>
+
+        <h2>Ask Your AI Tutor</h2>
+        <form action="/ask-tutor" method="POST">
+            <label>Subject Topic:</label>
+            <input type="text" name="subject" placeholder="e.g., JavaScript Arrays" required>
+
+            <label>Your Question:</label>
+            <textarea name="question" rows="4" placeholder="Type your question here..." required></textarea>
+
+            <button type="submit">Ask Tutor</button>
+        </form>
+
+        <% if (explanation) { %>
+            <div class="tutor-box">
+                <h3>Tutor Response:</h3>
+                <p class="tutor-response-text">
+                    <%= explanation %>
+                </p>
+            </div>
+            <% } %>
+
+                <hr>
+
+                <h2>Account Settings</h2>
+
+                <% if (message) { %>
+                    <div class="success-msg">
+                        <%= message %>
+                    </div>
+                    <% } %>
+
+                        <h3>Update Password</h3>
+                        <form action="/update-password" method="POST">
+                            <label>New Password:</label>
+                            <input type="password" name="newPassword" required>
+                            <button type="submit">Update Password</button>
+                        </form>
+
+                        <div class="danger-zone">
+                            <h3>Danger Zone</h3>
+                            <p>Once you remove your account profile, all tracking info will be deleted permanently.</p>
+                            <form action="/delete-account" method="POST"
+                                onsubmit="return confirm('Are you absolutely sure you want to delete your account? This cannot be undone.');">
+                                <button type="submit" class="btn-danger">Delete My Account Completely</button>
+                            </form>
+                        </div>
+    </div>
+</body>
+
+</html>

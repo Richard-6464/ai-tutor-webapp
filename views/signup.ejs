@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Tutor - Sign Up</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Create an Account</h1>
+
+        <% if (error) { %>
+            <div class="error-msg">
+                <%= error %>
+            </div>
+            <% } %>
+
+                <form action="/signup" method="POST">
+                    <label>Username:</label>
+                    <input type="text" name="username" required>
+
+                    <label>Email:</label>
+                    <input type="email" name="email" required>
+
+                    <label>Password:</label>
+                    <input type="password" name="password" required>
+
+                    <button type="submit">Sign Up</button>
+                </form>
+
+                <p>Already have an account? <a href="/signin">Sign In here</a></p>
+    </div>
+</body>
+
+</html>
